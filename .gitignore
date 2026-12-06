@@ -1,0 +1,32 @@
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Uploaded documents
+uploads/*
+!uploads/.gitkeep
+
+# Vector database files
+vector_db/*
+!vector_db/.gitkeep
+
+# Model files
+*.gguf
+*.bin
+*.safetensors
+
+# IDE
+.vscode/
+
+# Logs
+*.log
+
