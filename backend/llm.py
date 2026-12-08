@@ -7,16 +7,36 @@ MODEL_NAME = "llama3.2:1b"
 
 def generate_response(prompt):
 
+    
+    
     payload = {
         "model": MODEL_NAME,
         "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You are a document question-answering assistant. "
+                    "Read the supplied document carefully. "
+                    "If the answer is explicitly present, answer using "
+                    "that information. Never claim information is missing "
+                    "when it is present. Never invent facts. "
+                    "If the answer is absent, say the document does not "
+                    "contain this information. Keep answers short."
+                )
+            },
             {
                 "role": "user",
                 "content": prompt
             }
         ],
-        "stream": False
+        "stream": False,
+        "options": {
+            "temperature": 0,
+            "num_predict": 100
+        }
     }
+
+
 
     try:
 
