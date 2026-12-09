@@ -1,0 +1,170 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #202938;
+    min-height: 100vh;
+}
+
+.app-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.header p,
+.upload-card p {
+    color: #687386;
+}
+
+.status {
+    background: #dcfce7;
+    color: #166534;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.upload-card,
+.chat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.upload-card h2,
+.chat-card h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.upload-card input {
+    width: 100%;
+    margin: 24px 0 16px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.chat-messages {
+    height: 380px;
+    overflow-y: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 18px 0;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.assistant {
+    background: #eff6ff;
+    color: #1e3a8a;
+}
+
+.user {
+    background: #e5e7eb;
+    color: #202938;
+    margin-left: 35px;
+}
+
+.sources {
+    border-top: 1px solid #dbe3ef;
+    margin-top: 12px;
+    padding-top: 10px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.source-item {
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.status-message {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #475569;
+}
+
+@media (max-width: 750px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .chat-input {
+        flex-direction: column;
+    }
+
+    .chat-input button {
+        width: 100%;
+    }
+}

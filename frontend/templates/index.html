@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Document Intelligence Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header class="header">
+            <div>
+                <h1>AI Document Assistant</h1>
+                <p>Ask questions and understand your documents.</p>
+            </div>
+            <span class="status">Local AI</span>
+        </header>
+
+        <main class="main-content">
+
+            <section class="upload-card">
+                <h2>Upload your document</h2>
+
+                <p>Select a PDF to start asking questions.</p>
+
+                <input
+                    type="file"
+                    id="pdfFile"
+                    accept=".pdf,application/pdf"
+                >
+
+                <button id="uploadBtn">
+                    Upload PDF
+                </button>
+
+                <p id="uploadStatus" class="status-message"></p>
+            </section>
+
+            <section class="chat-card">
+
+                <h2>Ask your document</h2>
+
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message assistant">
+                        Hello! Upload a PDF and ask me a question.
+                    </div>
+                </div>
+
+                <div class="chat-input">
+                    <input
+                        type="text"
+                        id="questionInput"
+                        placeholder="Ask something about your PDF..."
+                    >
+
+                    <button id="sendBtn">
+                        Send
+                    </button>
+                </div>
+
+                <p id="questionStatus" class="status-message"></p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

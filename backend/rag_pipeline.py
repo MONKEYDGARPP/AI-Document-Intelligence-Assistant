@@ -20,6 +20,11 @@ embedding_model = load_embedding_model()
 # Load the saved FAISS database
 index, metadata = load_vector_store()
 
+def update_vector_store(new_index, new_metadata):
+    global index, metadata
+
+    index = new_index
+    metadata = new_metadata
 
 
 def answer_question(question):
@@ -66,21 +71,40 @@ def answer_question(question):
 
     # 5. Construct a simple prompt
     
+    
     prompt = f"""
-    Document information:
+    You are an AI assistant that answers questions
+    about employee documents.
 
+    DOCUMENT INFORMATION:
     {context}
 
-    Question: {question}
+    USER QUESTION:
+    {question}
 
-    Find the exact answer to the question in the document.
+    INSTRUCTIONS:
 
-    Answer directly using the information provided.
-    Do not say information is missing when it is present.
-    Do not invent information.
+    1. Read all the document information carefully.
+    2. Identify every relevant fact related to the question.
+    3. If the question asks about total leave,
+    include all available leave categories.
+    4. If the document mentions multiple leave types,
+    list each type separately.
+    5. Calculate a total only when the document
+    provides separate entitlements that can be added.
+    6. Clearly explain any calculation.
+    7. Never describe an entitlement as a maximum
+    unless the document explicitly says maximum.
+    8. Never invent information.
+    9. If information is genuinely missing,
+    say that the document does not contain it.
+    10. Mention the relevant page number.
 
-    Keep the answer to one sentence.
+    Provide a clear and complete answer.
+
+    ANSWER:
     """
+
 
 
     print("\n========== PROMPT SENT TO LLM ==========")
