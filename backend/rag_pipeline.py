@@ -72,9 +72,9 @@ def answer_question(question):
     # 5. Construct a simple prompt
     
     
+    
     prompt = f"""
-    You are an AI assistant that answers questions
-    about employee documents.
+    You are an accurate document question-answering assistant.
 
     DOCUMENT INFORMATION:
     {context}
@@ -82,29 +82,31 @@ def answer_question(question):
     USER QUESTION:
     {question}
 
-    INSTRUCTIONS:
+    STRICT INSTRUCTIONS:
 
-    1. Read all the document information carefully.
-    2. Identify every relevant fact related to the question.
-    3. If the question asks about total leave,
-    include all available leave categories.
-    4. If the document mentions multiple leave types,
-    list each type separately.
-    5. Calculate a total only when the document
-    provides separate entitlements that can be added.
-    6. Clearly explain any calculation.
-    7. Never describe an entitlement as a maximum
-    unless the document explicitly says maximum.
-    8. Never invent information.
-    9. If information is genuinely missing,
-    say that the document does not contain it.
-    10. Mention the relevant page number.
+    1. Identify exactly what information the user is asking for.
 
-    Provide a clear and complete answer.
+    2. Answer only the specific question asked.
+
+    3. Do not include unrelated information from the document.
+
+    4. If the user asks about a specific topic, such as bonus,
+    answer only using information about that topic.
+
+    5. If the document does not contain the requested information,
+    respond exactly:
+    The document does not contain this information.
+
+    6. Do not use information about other topics as a substitute
+    for missing information.
+
+    7. Do not calculate or introduce additional facts unless
+    the question requires that calculation.
+
+    8. Never invent facts.
 
     ANSWER:
     """
-
 
 
     print("\n========== PROMPT SENT TO LLM ==========")
